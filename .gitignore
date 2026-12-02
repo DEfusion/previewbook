@@ -1,0 +1,28 @@
+# Bundler
+/.bundle/
+/vendor/bundle/
+
+# Build artifacts
+/pkg/
+/coverage/
+
+# Runtime temp/log files (engine root)
+/log/
+/tmp/
+
+# macOS
+.DS_Store
+
+# Dummy app runtime artifacts
+/test/dummy/log/*.log
+/test/dummy/tmp/**
+/test/dummy/.byebug_history
+
+# Keep placeholder files in otherwise ignored dirs
+!/test/dummy/tmp/.keep
+!/test/dummy/tmp/pids/.keep
+!/test/dummy/tmp/storage/.keep
+!/test/dummy/log/.keep
+
+# JS
+node_modules/
