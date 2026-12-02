@@ -6,7 +6,7 @@ require "action_controller/railtie"
 require "action_view/railtie"
 
 Bundler.require(*Rails.groups)
-require "vc_storybook_server"
+require "previewbook"
 
 module Dummy
   class Application < Rails::Application

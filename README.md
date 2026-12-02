@@ -1,4 +1,4 @@
-# vc_storybook_server
+# Previewbook
 
 Render ViewComponents in Storybook (`@storybook/html-vite`) straight from Ruby, so you
 don't need JS stand-ins (such as Lit components) just to produce story markup.
@@ -8,19 +8,19 @@ don't need JS stand-ins (such as Lit components) just to produce story markup.
   script that pre-renders stories so a static build (such as on Chromatic) works with no
   Rails server.
 
-> Status: early. See [plans/vc_storybook_server_plan.md](plans/vc_storybook_server_plan.md).
+> Status: early. See [plans/previewbook_plan.md](plans/previewbook_plan.md).
 
 ## How it works
 
 ```
-story args ──► vcStory loader ──► dev:    POST /vc_storybook_server/render ──► Rails mini app ──► preview example ──► HTML
-                                  static: vc-renders/<hash>.html (pre-rendered by vc-storybook-export)
+story args ──► vcStory loader ──► dev:    POST /previewbook/render ──► Rails mini app ──► preview example ──► HTML
+                                  static: previewbook-renders/<hash>.html (pre-rendered by previewbook-export)
 ```
 
 - A story names a preview, and its export name picks the example method: `Default` → `default`, `WithIcon` → `with_icon`.
 - Storybook `args` become the example method's keyword arguments. Args the method doesn't declare are ignored.
 - **Dev:** Storybook's Vite server proxies render requests to Rails, so controls are fully live.
-- **Static build:** `vc-storybook-export` renders each story's args, plus each boolean, select or radio control set to each of its other values (one control at a time). Other combinations show a notice above the story's default render, unless a live server URL was set at build time.
+- **Static build:** `previewbook-export` renders each story's args, plus each boolean, select or radio control set to each of its other values (one control at a time). Other combinations show a notice above the story's default render, unless a live server URL was set at build time.
 
 ## Setup
 
@@ -34,7 +34,7 @@ require "rails"
 require "action_controller/railtie"
 require "action_view/railtie"
 Bundler.require(*Rails.groups)
-require "vc_storybook_server"
+require "previewbook"
 
 module StorybookServer
   class Application < Rails::Application
@@ -49,7 +49,7 @@ end
 ```ruby
 # config/routes.rb
 Rails.application.routes.draw do
-  mount VcStorybookServer::Engine => "/vc_storybook_server"
+  mount Previewbook::Engine => "/previewbook"
 end
 ```
 
@@ -74,7 +74,7 @@ Supports Storybook 9+ (tested with 10 and 11). Install the JS package from git, 
 `storybook` and `vite` peer dependencies, which html-vite projects already have:
 
 ```sh
-npm install -D "git+https://github.com/<org>/vc_storybook_server.git#v0.1.0"
+npm install -D "git+https://github.com/<org>/previewbook.git#v0.1.0"
 ```
 
 ```js
@@ -82,9 +82,9 @@ npm install -D "git+https://github.com/<org>/vc_storybook_server.git#v0.1.0"
 export default {
   framework: { name: "@storybook/html-vite", options: {} },
   stories: ["../stories/**/*.stories.js"],
-  staticDirs: [{ from: "../vc-renders", to: "/vc-renders" }], // only once exported
+  staticDirs: [{ from: "../previewbook-renders", to: "/previewbook-renders" }], // only once exported
   async viteFinal(config) {
-    config.server = { ...config.server, proxy: { "/vc_storybook_server": "http://localhost:3001" } };
+    config.server = { ...config.server, proxy: { "/previewbook": "http://localhost:3001" } };
     return config;
   },
 };
@@ -106,7 +106,7 @@ export default {
 
 ```js
 // stories/button.stories.js
-import { vcStory } from "vc_storybook_server";
+import { vcStory } from "previewbook";
 
 export default {
   title: "Components/Button",
@@ -121,12 +121,12 @@ Use `parameters: { vc: { example: "default" } }` on a story to render a differen
 method than its export name implies.
 
 `parameters.vc` options: `mode` (`"live"` or `"static"`), `serverUrl`, `endpoint`
-(default `/vc_storybook_server/render`) and `staticPath` (default `vc-renders`).
+(default `/previewbook/render`) and `staticPath` (default `previewbook-renders`).
 
 ### 4. Static builds / Chromatic
 
 ```sh
-vc-storybook-export --start "bin/rails server -p 3100" --server http://localhost:3100
+previewbook-export --start "bin/rails server -p 3100" --server http://localhost:3100
 storybook build
 ```
 
@@ -136,13 +136,13 @@ that's already running. The export fails if any render returns an error.
 ## Render endpoint
 
 ```http
-POST /vc_storybook_server/render
+POST /previewbook/render
 Content-Type: application/json
 
 { "preview": "button_component/default", "args": { "label": "Save" } }
 ```
 
-`GET /vc_storybook_server/render?preview=button_component/default&args={"label":"Save"}` also works.
+`GET /previewbook/render?preview=button_component/default&args={"label":"Save"}` also works.
 Errors come back as a readable HTML fragment: 404 for an unknown preview, 422 for bad args.
 
 ## Development

@@ -1,5 +1,5 @@
 {
-  "name": "vc_storybook_server",
+  "name": "previewbook",
   "version": "0.1.0",
   "description": "Render ViewComponent previews in Storybook, live from Rails or from pre-rendered static HTML.",
   "license": "MIT",
@@ -9,7 +9,7 @@
     "./export": "./js/src/export.js"
   },
   "bin": {
-    "vc-storybook-export": "./js/bin/vc-storybook-export.js"
+    "previewbook-export": "./js/bin/previewbook-export.js"
   },
   "files": ["js/src", "js/bin"],
   "peerDependencies": {

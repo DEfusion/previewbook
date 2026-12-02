@@ -14,14 +14,14 @@ const { values } = parseArgs({
 });
 
 if (values.help) {
-  console.log(`Usage: vc-storybook-export [options]
+  console.log(`Usage: previewbook-export [options]
 
 Pre-renders every vcStory story to static HTML for static Storybook builds.
 
   --config-dir <dir>  Storybook config dir (default .storybook)
   --server <url>      Rails storybook server (default http://localhost:3000)
-  --endpoint <path>   Render endpoint (default /vc_storybook_server/render)
-  --out <dir>         Output dir, served at /vc-renders (default vc-renders)
+  --endpoint <path>   Render endpoint (default /previewbook/render)
+  --out <dir>         Output dir, served at /previewbook-renders (default previewbook-renders)
   --start <command>   Start the server first and stop it afterwards, e.g. "bin/rails s -p 3000"`);
   process.exit(0);
 }
@@ -36,6 +36,6 @@ try {
   });
   process.exit(0);
 } catch (error) {
-  console.error(`vc_storybook_server: ${error.message}`);
+  console.error(`previewbook: ${error.message}`);
   process.exit(1);
 }

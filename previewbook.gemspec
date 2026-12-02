@@ -1,11 +1,11 @@
-require_relative "lib/vc_storybook_server/version"
+require_relative "lib/previewbook/version"
 
 Gem::Specification.new do |spec|
-  spec.name        = "vc_storybook_server"
-  spec.version     = VcStorybookServer::VERSION
-  spec.authors     = ["vc_storybook_server contributors"]
+  spec.name        = "previewbook"
+  spec.version     = Previewbook::VERSION
+  spec.authors     = ["previewbook contributors"]
   spec.email       = ["devnull@example.com"]
-  spec.homepage    = "https://example.com/vc_storybook_server"
+  spec.homepage    = "https://example.com/previewbook"
   spec.summary     = "Render ViewComponents for Storybook and Chromatic"
   spec.description = "Mountable Rails engine that renders ViewComponents over HTTP for Storybook integration."
   spec.license     = "MIT"

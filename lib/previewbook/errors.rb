@@ -1,4 +1,4 @@
-module VcStorybookServer
+module Previewbook
   module Errors
     class Error < StandardError; end
     class PreviewNotFound < Error; end

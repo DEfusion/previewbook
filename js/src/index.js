@@ -8,12 +8,12 @@ export const DEFAULTS = {
   // "static": use exported files, falling back to the server only if serverUrl is set.
   mode: "live",
   serverUrl: "",
-  endpoint: "/vc_storybook_server/render",
-  staticPath: "vc-renders",
+  endpoint: "/previewbook/render",
+  staticPath: "previewbook-renders",
 };
 
 // Marks exported files, so a dev server's HTML fallback page is never mistaken for a render.
-export const STATIC_MARKER = "<!-- vc-storybook-render -->";
+export const STATIC_MARKER = "<!-- previewbook-render -->";
 
 /**
  * Spread into a story file's default export (or a single story):

@@ -1,7 +1,7 @@
 require "rails_helper"
 
-RSpec.describe "VcStorybookServer render endpoint", type: :request do
-  let(:path) { "/vc_storybook_server/render" }
+RSpec.describe "Previewbook render endpoint", type: :request do
+  let(:path) { "/previewbook/render" }
 
   it "renders a preview example via POST JSON" do
     post path, params: { preview: "button_component/default", args: { label: "Save" } }, as: :json

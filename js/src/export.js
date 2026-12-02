@@ -54,7 +54,7 @@ export async function exportRenders({
       fs.writeFileSync(path.join(outDir, `${renderKey(previewPath, args)}.html`), STATIC_MARKER + html);
     }
 
-    log(`vc_storybook_server: exported ${renders.size - failures.length} renders to ${outDir}/`);
+    log(`previewbook: exported ${renders.size - failures.length} renders to ${outDir}/`);
     if (failures.length) throw new Error(`${failures.length} render(s) failed:\n  ${failures.join("\n  ")}`);
   } finally {
     await vite?.close();
@@ -160,7 +160,7 @@ function importFromProject(specifier) {
 }
 
 async function startServer(command, serverUrl, log) {
-  log(`vc_storybook_server: starting "${command}"`);
+  log(`previewbook: starting "${command}"`);
   const child = spawn(command, { shell: true, stdio: ["ignore", "ignore", "inherit"], detached: true });
   const stop = () => {
     try {

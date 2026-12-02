@@ -1,4 +1,4 @@
-# vc_storybook_server — Plan
+# Previewbook — Plan
 
 ## Goal
 
@@ -39,7 +39,7 @@ end
 
 ```js
 // button.stories.js
-import { vcStory } from "vc_storybook_server";
+import { vcStory } from "previewbook";
 
 export default {
   title: "Button",

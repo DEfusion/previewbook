@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-# Specify your gem's dependencies in vc_storybook_server.gemspec.
+# Specify your gem's dependencies in previewbook.gemspec.
 gemspec
 
 gem "puma"

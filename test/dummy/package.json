@@ -1,17 +1,17 @@
 {
-  "name": "vc-storybook-server-dummy",
+  "name": "previewbook-dummy",
   "private": true,
   "type": "module",
   "scripts": {
     "rails": "bin/rails server -p 3001",
     "storybook": "storybook dev -p 6006 --no-open",
-    "export-renders": "vc-storybook-export --start 'bin/rails server -p 3100 -P tmp/pids/export.pid' --server http://localhost:3100",
+    "export-renders": "previewbook-export --start 'bin/rails server -p 3100 -P tmp/pids/export.pid' --server http://localhost:3100",
     "build-storybook": "npm run export-renders && storybook build"
   },
   "devDependencies": {
     "@storybook/html-vite": "^10.6.10",
     "storybook": "^10.6.10",
-    "vc_storybook_server": "file:../..",
+    "previewbook": "file:../..",
     "vite": "^8.4.1"
   }
 }

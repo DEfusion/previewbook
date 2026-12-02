@@ -1,4 +1,4 @@
-module VcStorybookServer
+module Previewbook
   # Renders a ViewComponent preview example as an HTML fragment for Storybook.
   #
   #   POST /render  { "preview": "button_component/default", "args": { "label": "Save" } }
@@ -18,7 +18,7 @@ module VcStorybookServer
       @render_args = preview_class.render_args(example, params: normalize_args(params[:args]).symbolize_keys)
 
       prepend_view_path ViewComponent::Base.previews.paths
-      render :show, layout: VcStorybookServer.config.layout, formats: [:html], content_type: "text/html"
+      render :show, layout: Previewbook.config.layout, formats: [:html], content_type: "text/html"
     end
 
     private
@@ -64,8 +64,8 @@ module VcStorybookServer
 
     def render_error_page(status:, error_code:, message:)
       html = <<~HTML
-        <div class="vc-storybook-error" data-error-code="#{ERB::Util.html_escape(error_code)}">
-          <h1>vc_storybook_server error</h1>
+        <div class="previewbook-error" data-error-code="#{ERB::Util.html_escape(error_code)}">
+          <h1>previewbook error</h1>
           <p><strong>error_code:</strong> #{ERB::Util.html_escape(error_code)}</p>
           <p><strong>message:</strong> #{ERB::Util.html_escape(message)}</p>
           <p><strong>request_id:</strong> #{ERB::Util.html_escape(request.request_id)}</p>

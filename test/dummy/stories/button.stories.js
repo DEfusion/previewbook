@@ -1,4 +1,4 @@
-import { vcStory } from "vc_storybook_server";
+import { vcStory } from "previewbook";
 
 export default {
   title: "Components/Button",

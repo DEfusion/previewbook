@@ -1,4 +1,4 @@
-module VcStorybookServer
+module Previewbook
   class Config
     # Layout to wrap each rendered fragment in. Must produce a fragment, not a full
     # HTML document, because the result is injected into the Storybook canvas.
