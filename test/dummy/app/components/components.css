@@ -1,0 +1,32 @@
+.vc-button {
+  border: 1px solid #0f766e;
+  background: #14b8a6;
+  color: #042f2e;
+  border-radius: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.55rem 0.85rem;
+}
+
+.vc-badge {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+.vc-badge--neutral {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.vc-badge--success {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
